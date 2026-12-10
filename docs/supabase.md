@@ -36,6 +36,9 @@ Live API checks covered guest sign-in, creating, reading, updating and deleting
 a synthetic reading. A second guest could neither read nor update the first
 guest's row; requests without a session were denied. The synthetic row was
 removed afterward. JavaScript syntax and the bundled production build pass.
+Local desktop and mobile browser checks also covered save, reload, reopen,
+favorite restoration, topic updates and deletion. The production domain passed
+the save → refresh → reopen → delete flow after deployment.
 
 Anonymous sign-ins use the project's existing rate limits. No model calls or
 additional paid services are configured. The $5 model spend and same-day key

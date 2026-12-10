@@ -6,12 +6,12 @@
 - Framework: static HTML, CSS, JavaScript
 - Source: public GitHub main branch
 - Repository: https://github.com/jiinuu/fivefold-council
-- Application commit: daabeee34563a6ed75606f2b0a0b4464f61aaac1
+- Application commit: ed97d29c8709d3dc07814cf43598593d2124d64b
 - Project: fivefold-council
 - Project ID: prj_uAEnrnrpicjCadUC0Fvi8p2VUhM4
-- Deployment ID: dpl_BWFcFUACGcbjAHe2mEYM9EQMFtS6
+- Deployment ID: dpl_7XnWya2TnJYBE9BcbPFXYv6rke8u
 - Team: jiinuus-projects
-- Build duration: 4.366 seconds, from deployment buildingAt/ready timestamps
+- Build duration: 4.725 seconds, from deployment buildingAt/ready timestamps
 
 ## Focused verification
 
@@ -28,6 +28,9 @@
   app.js, and assets. Analysis bundles, documentation, other workspace projects,
   and environment files are excluded from the public website output.
 - This is a static deployment with no function runtime or live-model calls.
+- On the production domain, a sample reading was saved to Supabase, reopened
+  after a page refresh, and deleted successfully. The verification row was
+  removed; no visitor identity is automatically stored by the reading form.
 
 ## Release scope
 
