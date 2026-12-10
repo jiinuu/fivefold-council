@@ -4,26 +4,30 @@
 - Target: production
 - Status: READY
 - Framework: static HTML, CSS, JavaScript
-- Source: explicit local file upload; no Git commit was created
+- Source: public GitHub main branch
+- Repository: https://github.com/jiinuu/fivefold-council
+- Application commit: daabeee34563a6ed75606f2b0a0b4464f61aaac1
 - Project: fivefold-council
 - Project ID: prj_uAEnrnrpicjCadUC0Fvi8p2VUhM4
-- Deployment ID: dpl_GDmSxMfcKJh9qw8VJgN7T5wsJJH9
+- Deployment ID: dpl_BWFcFUACGcbjAHe2mEYM9EQMFtS6
 - Team: jiinuus-projects
-- Build duration: 4.017 seconds, from deployment buildingAt/ready timestamps
+- Build duration: 4.366 seconds, from deployment buildingAt/ready timestamps
 
 ## Focused verification
 
 - JavaScript syntax check and static production build passed.
-- At 1470px desktop width: name and birthday input, five summaries,
-  topic change, and a detailed perspective dialog worked.
-- At 390px mobile width: form visible before decorative scene,
-  content width equaled viewport width, with no horizontal overflow.
-- Local browser console error scan returned no errors.
-- Anonymous HTTPS request to the production alias returned HTTP 200 and the
-  expected Fivefold form and preview notice.
-- Only index.html, styles.css, app.js, and assets/favicon.svg were published
-  from the explicit dist build. Analysis bundles, documentation, other workspace
-  projects, and environment files were not included in the public output.
+- At 1470px desktop width: all five country cards, large flags, fortune images,
+  and the two inputs and submit button were visible together.
+- At 390×844 mobile size: all five countries and the complete form were visible
+  in the first screen. The submit button ended at 678px; there was no horizontal
+  overflow. A sample submission produced five summaries and a working detailed
+  perspective dialog with its country image and flag.
+- The production alias visibly served the revised country-first design, with
+  all ten hero images loaded successfully (five flags and five photographs).
+- The explicit dist build includes only index.html, styles.css, countries.css,
+  app.js, and assets. Analysis bundles, documentation, other workspace projects,
+  and environment files are excluded from the public website output.
+- This is a static deployment with no function runtime or live-model calls.
 
 ## Release scope
 
