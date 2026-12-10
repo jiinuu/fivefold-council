@@ -19,6 +19,15 @@ const guides = [
   { id:'rowan', name:'Rowan', country:'United Kingdom', city:'London', method:'Tarot', title:'The tarot storyteller', tint:'#e5d9e7', ink:'#816585', line:'A different question opens a door.', voice:'Imaginative. Honest. Open to possibility.', intro:'Rowan draws on the storytelling tradition of contemporary British tarot practice. Rather than promising what must happen, she uses symbols to ask a more useful question about what you could choose next.', methodNote:'This preview does not perform a live or random tarot draw. Its sample interpretations are authored reflections. Tarot is not unique to one country; this guide represents a contemporary British lens.' }
 ];
 
+const countryMeta = {
+  hana:{flag:'kr',image:'korea',shortCountry:'Korea',fortuneLabel:'Saju fortune'},
+  li:{flag:'cn',image:'china',shortCountry:'China',fortuneLabel:'BaZi fortune'},
+  dev:{flag:'in',image:'india',shortCountry:'India',fortuneLabel:'Vedic astrology'},
+  luna:{flag:'us',image:'usa',shortCountry:'USA',fortuneLabel:'Western astrology'},
+  rowan:{flag:'gb',image:'uk',shortCountry:'UK',fortuneLabel:'Tarot cards'}
+};
+guides.forEach((guide) => Object.assign(guide,countryMeta[guide.id]));
+
 const perspectives = {
   growth: {
     hana:{ quote:'You don’t need to bloom all at once.', short:'Your quieter instincts deserve as much room as your ambition. Progress can look like finding a rhythm you can actually sustain.', detail:'You may recognize the feeling of trying to be in every season at once: planting, growing, and harvesting before you have had time to rest. Try giving one part of your life a little more space instead of asking every part to move faster.', steps:['Notice what leaves you feeling replenished rather than simply productive.','Choose one commitment to nurture for the next seven days.','Leave a little unplanned space in the week.'], question:'What would growth look like if you didn’t have to prove it to anyone?' },
@@ -75,11 +84,24 @@ function conventionalSunSign(birthday) {
   const current = bounds[month - 1];
   return day >= current[1] ? current[2] : bounds[(month + 10) % 12][2];
 }
+function countryFlag(guide, className = 'country-flag') {
+  return '<img class="' + className + '" src="/assets/flags/' + guide.flag + '.svg" alt="Flag of ' + guide.country + '" width="96" height="72" />';
+}
+function fortunePhoto(guide, lazy = false) {
+  return '<img class="fortune-photo" src="/assets/fortune/' + guide.image + '.jpg" alt="' + guide.method + ' fortune-reading still life" width="800" height="600" ' + (lazy ? 'loading="lazy" ' : 'fetchpriority="high" ') + 'decoding="async" />';
+}
+function renderCountryDeck() {
+  $('#country-deck').innerHTML = guides.map((guide,index) =>
+    '<button class="country-tile" type="button" data-guide="' + guide.id + '" style="' + guideStyle(guide) + '" aria-label="Explore ' + guide.country + ' — ' + guide.method + '">' +
+    '<span class="country-picture">' + fortunePhoto(guide) + countryFlag(guide) + '<span class="country-tile-number">0' + (index + 1) + '</span></span>' +
+    '<span class="country-info"><span class="country-name-row">' + guide.country + '<span aria-hidden="true">↗</span></span><span class="country-method">' + guide.fortuneLabel + '</span></span></button>'
+  ).join('');
+}
 function renderGuides() {
   $('#guide-grid').innerHTML = guides.map((guide, index) =>
-    '<button class="guide-card" type="button" data-guide="' + guide.id + '" style="' + guideStyle(guide) + '" aria-label="Meet ' + guide.name + ', ' + guide.title + '">' +
-    '<span class="guide-art"><span class="art-number">0' + (index + 1) + '</span><span class="art-spark" aria-hidden="true">✦</span>' + art(guide) + '</span>' +
-    '<span class="guide-meta"><strong>' + guide.name + '</strong><span>' + guide.country + '</span></span><span class="guide-title">' + guide.method + '</span><span class="guide-line">' + guide.line + '</span><span class="guide-link">Meet your guide <span aria-hidden="true">↗</span></span></button>'
+    '<button class="guide-card" type="button" data-guide="' + guide.id + '" style="' + guideStyle(guide) + '" aria-label="Meet the ' + guide.method + ' guide from ' + guide.country + '">' +
+    '<span class="guide-art guide-art-photo">' + fortunePhoto(guide,true) + countryFlag(guide) + '<span class="art-number">0' + (index + 1) + '</span></span>' +
+    '<span class="guide-meta"><strong>' + guide.country + '</strong><span>' + guide.name + '</span></span><span class="guide-title">' + guide.method + '</span><span class="guide-line">' + guide.line + '</span><span class="guide-link">Explore this country <span aria-hidden="true">↗</span></span></button>'
   ).join('');
 }
 function renderReadingCards() {
@@ -87,8 +109,8 @@ function renderReadingCards() {
     const view = perspectives[currentTopic][guide.id];
     const picked = pickedGuide === guide.id;
     return '<article class="reading-card' + (picked ? ' is-picked' : '') + '" style="' + guideStyle(guide) + '">' +
-      '<div class="reading-card-top"><span class="reader-avatar">' + art(guide) + '</span><button class="pick-button" type="button" data-pick="' + guide.id + '" aria-label="' + (picked ? 'Unpick ' : 'Pick ') + guide.name + '’s perspective" aria-pressed="' + picked + '">' + (picked ? '★' : '☆') + '</button></div>' +
-      '<div class="reading-card-body"><span class="reader-country">' + guide.country + '</span><h3>' + guide.name + '</h3><span class="reader-method">' + guide.method + (picked ? ' · Your pick' : '') + '</span><blockquote>“' + view.quote + '”</blockquote><p>' + view.short + '</p><button class="perspective-button" type="button" data-perspective="' + guide.id + '">Go a little deeper <span aria-hidden="true">↗</span></button></div></article>';
+      '<div class="reading-card-top">' + countryFlag(guide,'reading-country-flag') + '<button class="pick-button" type="button" data-pick="' + guide.id + '" aria-label="' + (picked ? 'Unpick ' : 'Pick ') + guide.country + '’s perspective" aria-pressed="' + picked + '">' + (picked ? '★' : '☆') + '</button></div>' +
+      '<div class="reading-card-body"><span class="reader-country">' + guide.name + '’S TAKE</span><h3>' + guide.country + '</h3><span class="reader-method">' + guide.method + (picked ? ' · Your pick' : '') + '</span><blockquote>“' + view.quote + '”</blockquote><p>' + view.short + '</p><button class="perspective-button" type="button" data-perspective="' + guide.id + '">Read full fortune <span aria-hidden="true">↗</span></button></div></article>';
   }).join('');
   $('#consensus-title').textContent = consensus[currentTopic].title;
   $('#consensus-copy').textContent = consensus[currentTopic].copy;
@@ -110,9 +132,9 @@ function openDialog(guideId, reading = false) {
   const view = perspectives[currentTopic][guideId];
   const name = currentReading ? escapeHtml(currentReading.name) : '';
   const intro = reading
-    ? '<div class="eyebrow dark-eyebrow">PREVIEW PERSPECTIVE · ' + currentTopic.toUpperCase() + '</div><h2 id="dialog-title">' + guide.name + '’s perspective.</h2><p class="dialog-subtitle">' + guide.method + ' · ' + guide.country + ' · For ' + name + '</p><blockquote class="dialog-quote">“' + view.quote + '”</blockquote><p>' + view.detail + '</p>' + (guide.id === 'luna' ? '<p class="dialog-method-note">A conventional date-only label for this birthday is <strong>' + conventionalSunSign(currentReading.birthday) + '</strong>. This is a simple calendar label, not a verified natal chart or a source of the sample text.</p>' : '') + '<h3>A small way to begin</h3><ul>' + view.steps.map((step) => '<li>' + step + '</li>').join('') + '</ul><h3>A question to keep</h3><p>' + view.question + '</p><p class="dialog-method-note">' + guide.methodNote + '</p><button class="dialog-action" type="button" data-save="' + guide.id + '">This perspective resonates <span aria-hidden="true">☆</span></button>'
-    : '<div class="eyebrow dark-eyebrow">' + guide.city.toUpperCase() + ' · ' + guide.country.toUpperCase() + '</div><h2 id="dialog-title">Meet ' + guide.name + '.</h2><p class="dialog-subtitle">' + guide.title + ' · A fictional cultural guide</p><blockquote class="dialog-quote">' + guide.line + '</blockquote><p>' + guide.intro + '</p><h3>A voice you’ll recognize</h3><p>' + guide.voice + '</p><p class="dialog-method-note">' + guide.methodNote + '</p><button class="dialog-action" type="button" data-start>Meet my whole council <span aria-hidden="true">↗</span></button>';
-  $('#dialog-content').innerHTML = '<div class="dialog-banner" style="' + guideStyle(guide) + '">' + art(guide) + '</div><div class="dialog-body">' + intro + '</div>';
+    ? '<div class="eyebrow dark-eyebrow">PREVIEW PERSPECTIVE · ' + currentTopic.toUpperCase() + '</div><h2 id="dialog-title">' + guide.shortCountry + '’s fortune.</h2><p class="dialog-subtitle">' + guide.method + ' · ' + guide.country + ' · For ' + name + '</p><blockquote class="dialog-quote">“' + view.quote + '”</blockquote><p>' + view.detail + '</p>' + (guide.id === 'luna' ? '<p class="dialog-method-note">A conventional date-only label for this birthday is <strong>' + conventionalSunSign(currentReading.birthday) + '</strong>. This is a simple calendar label, not a verified natal chart or a source of the sample text.</p>' : '') + '<h3>A small way to begin</h3><ul>' + view.steps.map((step) => '<li>' + step + '</li>').join('') + '</ul><h3>A question to keep</h3><p>' + view.question + '</p><p class="dialog-method-note">' + guide.methodNote + '</p><button class="dialog-action" type="button" data-save="' + guide.id + '">This perspective resonates <span aria-hidden="true">☆</span></button>'
+    : '<div class="eyebrow dark-eyebrow">' + guide.city.toUpperCase() + ' · ' + guide.country.toUpperCase() + '</div><h2 id="dialog-title">' + guide.country + '.</h2><p class="dialog-subtitle">' + guide.title + ' · A fictional cultural guide</p><blockquote class="dialog-quote">' + guide.line + '</blockquote><p>' + guide.intro + '</p><h3>A voice you’ll recognize</h3><p>' + guide.voice + '</p><p class="dialog-method-note">' + guide.methodNote + '</p><button class="dialog-action" type="button" data-start>Meet my whole council <span aria-hidden="true">↗</span></button>';
+  $('#dialog-content').innerHTML = '<div class="dialog-banner dialog-country-banner" style="' + guideStyle(guide) + '">' + fortunePhoto(guide) + countryFlag(guide) + '</div><div class="dialog-body">' + intro + '</div>';
   $('#perspective-dialog').showModal();
   document.body.style.overflow = 'hidden';
 }
@@ -143,12 +165,13 @@ function gatherReading(event) {
     $('#reading-loading').hidden = true;
     $('#reading-content').hidden = false;
     $('#gather-button').disabled = false;
-    $('#gather-button').firstElementChild.textContent = 'Gather my council';
+    $('#gather-button').firstElementChild.textContent = 'See my fortunes';
     $('#reading-title').setAttribute('tabindex','-1');
     $('#reading-title').focus({preventScroll:true});
   }, reducedMotion.matches ? 80 : 1000);
 }
 
+renderCountryDeck();
 renderGuides();
 const today = new Date();
 $('#birth-date').max = [today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
@@ -198,7 +221,7 @@ document.addEventListener('click',(event) => {
   }
 });
 
-const stage = $('.celestial-stage');
+const stage = $('.hero-glow');
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion.matches) {
   // Independently implemented from the observed monopo 0.1 interpolation pattern.
   // See docs/reference-evidence.md; none of the third-party bundle is shipped.

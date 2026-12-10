@@ -2,6 +2,13 @@
 
 An English, responsive web preview for a five-tradition divination council.
 
+- Live site: https://fivefold-council.vercel.app/
+- Public source: https://github.com/jiinuu/fivefold-council
+
+The first screen shows all five countries with large flags and original fortune
+imagery. On mobile, a compact 3+2 grid keeps the countries and form together.
+Image prompts and asset credits are in [docs/image-prompts.md](docs/image-prompts.md).
+
 ## Run
 
 Use npm run build to create the static production site in dist/.

@@ -9,10 +9,10 @@ screen creation and deployment before resuming secure API key setup.
 
 - The hero backdrop is an independently authored four-color radial field plus
   fine SVG noise, adapting monopo's observed four-color shader and grain.
-- The pointer-following orb scene uses a requestAnimationFrame loop and a 0.1
+- The background field uses a requestAnimationFrame loop and a 0.1
   interpolation coefficient, directly reflecting the observed easing principle.
-- The field moves in the opposite direction to the orb to provide a light lens
-  and depth effect, without importing the Pixi renderer or branded textures.
+  Country cards remain steady, without importing the Pixi renderer or branded
+  textures.
 - Touch and reduced-motion users get a static scene; decorative floating motion
   is disabled by the reduced-motion CSS branch.
 - Tight display tracking of approximately -0.03em, freely available serif
@@ -23,11 +23,12 @@ screen creation and deployment before resuming secure API key setup.
 
 ## Product-specific choices
 
-The two inputs and main action stay in the first desktop viewport. On phones the
-form comes before the decorative scene. Results keep all five short takes in
-ordinary document flow and use native dialogs for longer content. Cultural
-origins and guide names identify the perspectives without implying that the
-fictional characters are real practitioners.
+All five countries, large national flags, original fortune still-life images,
+the two inputs, and the main action appear together in the first desktop
+viewport. A compact 3+2 country grid also keeps them in the first 390×844 mobile
+viewport. Country names lead the cards and result summaries; guide names are
+secondary. Results keep all five short takes in ordinary document flow and use
+native dialogs for longer content. The guides are fictional cultural characters.
 
 The five selected traditions are not labeled a verified Builder Day top-five
 country ranking. The public event page lists cities and evolving entries, which

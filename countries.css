@@ -1,0 +1,55 @@
+/* Country-first revision: all five flags and fortune images are visible together. */
+.site-header{height:76px}
+.hero .hero-country-layout{display:block;min-height:0;padding:28px 5.2% 28px;max-width:1550px}
+.hero-country-layout .hero-copy{max-width:none;width:100%;text-align:center}
+.hero-country-layout .hero-copy>.eyebrow{justify-content:center;margin:0 0 10px;font-size:9px;letter-spacing:1.7px}
+.hero-preview-chip{font-size:8px;letter-spacing:1px;background:#ffffff12;border:1px solid #cad7b54d;padding:3px 7px;border-radius:4px;margin-right:3px}
+.hero .hero-country-layout h1{font-size:clamp(46px,5.1vw,77px);line-height:1.05;letter-spacing:-.025em;margin:0 0 11px}
+.hero-country-layout h1 em{margin-left:.12em}
+.hero-country-layout .hero-description{font-size:14px;line-height:1.6;max-width:none;margin:0 0 23px;color:#dce5d1}
+.country-deck{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;max-width:1280px;margin:0 auto 22px}
+.country-tile{border:1px solid #e5e8d53b;overflow:hidden;border-radius:7px;padding:0;background:var(--paper);text-align:left;min-width:0;position:relative;transition:transform .2s,border-color .2s,box-shadow .2s}
+.country-tile:hover{transform:translateY(-5px);border-color:#d6ef9b;box-shadow:0 12px 25px #0c221d40}
+.country-picture{display:block;position:relative;height:clamp(140px,12.8vw,190px);background:var(--guide-tint);overflow:hidden}
+.fortune-photo{height:100%;width:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.country-tile:hover .fortune-photo,.guide-card:hover .fortune-photo{transform:scale(1.045)}
+.country-picture:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07130f14,transparent 50%,#07130f24);pointer-events:none}
+.country-flag{position:absolute;z-index:1;top:12px;left:12px;width:86px;height:65px;object-fit:cover;background:#fff;border:3px solid #f9faf5;border-radius:3px;box-shadow:0 3px 16px #03160f55}
+.country-tile-number{position:absolute;right:11px;top:12px;z-index:1;background:#152d27a8;color:#fff;font-size:9px;padding:4px 6px;border-radius:3px;letter-spacing:1px}
+.country-info{display:block;padding:12px 14px 13px;color:var(--forest)}
+.country-name-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(17px,1.7vw,25px);font-weight:600;line-height:1.2;letter-spacing:-.7px}
+.country-name-row>span{font-size:20px;font-weight:400}
+.country-method{display:block;margin-top:6px;font-size:11px;line-height:1.4;color:#647055}
+.country-form{max-width:1040px;margin:0 auto;width:100%}
+.country-form-row{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px;align-items:stretch}
+.country-form .form-fields{grid-template-columns:1fr 1fr;background:#ffffff07;min-height:61px}
+.country-form .field{padding:11px 17px 10px;text-align:left}
+.country-form .field label{font-size:9px;letter-spacing:1.1px}
+.country-form .field input{font-size:14px;min-height:27px}
+.country-form .primary-button{margin:0;height:100%;min-height:61px;font-size:14px;border-radius:5px}
+.country-form .form-foot{margin-top:10px;font-size:10px}
+.country-form .form-foot button{font-size:11px}
+.hero .hero-bottom,.tradition-strip{display:none}
+.guide-art.guide-art-photo{display:block;height:230px}
+.guide-art.guide-art-photo:before{display:none}
+.guide-art-photo .country-flag{width:80px;height:61px;top:13px;left:13px}
+.guide-art-photo .art-number{z-index:1;color:white;font-size:10px;background:#152d2799;padding:4px 7px;left:auto;right:13px;bottom:13px}
+.guide-meta strong{font-family:"DM Sans",sans-serif;font-size:23px;font-weight:600;letter-spacing:-.6px}
+.guide-meta>span{font-size:9px;letter-spacing:.5px}
+.guide-title{font-size:12px;margin-top:7px}
+.guide-link{font-size:11px;margin-top:13px}
+.reading-card-top{min-height:105px}
+.reading-country-flag{width:75px;height:57px;object-fit:cover;display:block;background:white;border:2px solid white;border-radius:2px;box-shadow:0 3px 10px #1d322513}
+.reading-card h3{font-family:"DM Sans",sans-serif;font-size:25px;letter-spacing:-.7px;font-weight:600;line-height:1.15}
+.reader-country{font-size:8px;letter-spacing:1px}
+.perspective-button{font-size:10px}
+.dialog-banner.dialog-country-banner{position:relative;height:182px;overflow:hidden;justify-content:normal}
+.dialog-country-banner>.fortune-photo{object-position:center}
+.dialog-country-banner>.country-flag{width:102px;height:77px;left:24px;top:22px}
+.dialog-country-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14291d22,transparent);pointer-events:none}
+.dialog-body .dialog-country-title{font-size:43px}
+@media(max-width:1180px){.hero .hero-country-layout{padding-left:4%;padding-right:4%;padding-top:26px}.country-deck{gap:12px}.country-flag{width:76px;height:58px}.country-info{padding:12px}.country-name-row{font-size:21px}.country-method{font-size:10px}.guide-meta strong{font-size:20px}.guide-art.guide-art-photo{height:200px}}
+@media(max-width:900px) and (min-width:768px){.country-deck{gap:9px}.country-name-row{font-size:17px;letter-spacing:-.4px}.country-name-row>span{font-size:17px}.country-info{padding:10px}.country-flag{width:66px;height:50px;top:10px;left:10px}.country-method{font-size:9px}.country-form-row{grid-template-columns:minmax(0,1fr) 180px}.country-form .field{padding-left:12px;padding-right:12px}.country-form .primary-button{font-size:12px}.hero-country-layout .hero-description{font-size:12px}.guide-meta strong{font-size:17px}}
+@media(max-width:767px){.site-header{height:64px;padding:0 5%}.site-header .wordmark{font-size:26px}.site-header .brand-mark{font-size:28px}.site-header .nav-cta{padding:10px 12px;font-size:9px}.hero .hero-country-layout{padding:20px 5% 20px}.hero-country-layout .hero-copy>.eyebrow{font-size:7px;letter-spacing:.8px;gap:5px;margin-bottom:9px}.hero-preview-chip{font-size:6px;padding:3px 5px}.hero .hero-country-layout h1{font-size:45px;line-height:.99;letter-spacing:-1px;margin:0 0 11px}.hero-country-layout h1 em{display:block;margin:0}.hero-country-layout .hero-description{font-size:11px;line-height:1.55;max-width:340px;margin:0 auto 16px}.country-deck{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-bottom:17px}.country-tile{grid-column:span 2;border-radius:5px}.country-tile:nth-last-child(-n+2){grid-column:span 3}.country-picture{height:79px}.country-flag{width:54px;height:41px;left:7px;top:7px;border-width:2px}.country-tile-number{font-size:6px;right:6px;top:8px;padding:3px 4px}.country-info{padding:8px 9px 9px}.country-name-row{font-size:15px;letter-spacing:-.4px;gap:3px}.country-name-row>span{font-size:15px}.country-method{font-size:8px;line-height:1.35;margin-top:4px}.country-form-row{display:block}.country-form .form-fields{min-height:54px}.country-form .field{padding:9px 11px 8px}.country-form .field label{font-size:7px}.country-form .field input{font-size:12px;min-height:24px}.country-form .primary-button{min-height:47px;height:47px;margin-top:8px;font-size:13px;padding:0 15px}.country-form .form-foot{font-size:8px;margin-top:8px}.country-form .form-foot button{font-size:9px}.guide-art.guide-art-photo{height:190px}.guide-art-photo .country-flag{width:71px;height:54px;left:10px;top:10px}.guide-meta strong{font-size:18px;line-height:1.2}.guide-meta>span{font-size:8px}.guide-title{font-size:11px}.guide-link{font-size:10px}.reading-card-top{min-height:100%;padding:21px 9px}.reading-country-flag{width:61px;height:46px}.reading-card h3{font-size:26px}.dialog-banner.dialog-country-banner{height:158px}.dialog-country-banner>.country-flag{width:88px;height:66px;left:20px;top:20px}.dialog-body .dialog-country-title{font-size:38px}}
+@media(max-width:360px){.hero .hero-country-layout h1{font-size:41px}.country-name-row{font-size:14px}.country-info{padding:8px 7px}.country-method{font-size:7px}.country-picture{height:72px}.country-flag{width:49px;height:37px}.hero-country-layout .hero-copy>.eyebrow{font-size:6px}.country-tile-number{display:none}}
+@media(prefers-reduced-motion:reduce){.country-tile,.fortune-photo{transition:none}}

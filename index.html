@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#172d27" />
-    <meta name="description" content="One birthday. Five ways to see yourself. Explore a council of five divination traditions, discover their perspectives, and follow the one that speaks to you." />
+    <meta name="description" content="One birthday. Five countries. Five fortune perspectives. Explore a council of five divination traditions, discover their perspectives, and follow the one that speaks to you." />
     <meta property="og:title" content="Fivefold — Your story, seen differently." />
     <meta property="og:description" content="Five traditions. One birthday. A whole new perspective." />
     <meta property="og:type" content="website" />
@@ -14,6 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/countries.css" />
     <script type="module" src="/app.js"></script>
   </head>
   <body>
@@ -21,55 +22,34 @@
     <header class="site-header">
       <a class="wordmark" href="/" aria-label="Fivefold home"><span class="brand-mark" aria-hidden="true">✳</span> fivefold<span class="wordmark-period">.</span></a>
       <nav aria-label="Main navigation">
-        <a href="#council">The council</a>
+        <a href="#council">The countries</a>
         <a href="#ritual">How it works</a>
       </nav>
-      <a class="nav-cta" href="#birth-form">Find your perspective <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="#birth-form">See my fortune <span aria-hidden="true">↗</span></a>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-grain" aria-hidden="true"></div>
         <div class="hero-glow" aria-hidden="true"></div>
-        <div class="hero-inner">
+        <div class="hero-inner hero-country-layout">
           <div class="hero-copy">
-            <div class="eyebrow"><span class="mini-star" aria-hidden="true">✦</span> A LITTLE MYSTERY. A LOT OF PERSPECTIVE.</div>
-            <h1 id="hero-title">One birthday.<br />Five ways to<br /><em>see yourself.</em></h1>
-            <p class="hero-description">What if your future had more than one voice?<br class="desktop-break" /> Meet five guides. Hear them out. Follow what resonates.</p>
-            <form id="birth-form" class="birth-form">
+            <div class="eyebrow"><span class="hero-preview-chip">PREVIEW</span> ONE BIRTHDAY. FIVE COUNTRIES. FIVE FORTUNES.</div>
+            <h1 id="hero-title">Your fortune. <em>Five countries.</em></h1>
+            <p class="hero-description">Enter your name and birthday. Explore a fortune from every country.</p>
+          </div>
+          <div id="country-deck" class="country-deck" aria-label="Explore fortunes from five countries"></div>
+          <form id="birth-form" class="birth-form country-form">
+            <div class="country-form-row">
               <div class="form-fields">
-                <div class="field">
-                  <label for="person-name">YOUR NAME</label>
-                  <input id="person-name" name="name" type="text" autocomplete="given-name" placeholder="What should we call you?" minlength="1" maxlength="60" required />
-                </div>
-                <div class="field date-field">
-                  <label for="birth-date">YOUR BIRTHDAY</label>
-                  <input id="birth-date" name="birthday" type="date" min="1900-01-01" required aria-describedby="date-hint" />
-                </div>
+                <div class="field"><label for="person-name">YOUR NAME</label><input id="person-name" name="name" type="text" autocomplete="given-name" placeholder="Your name" minlength="1" maxlength="60" required /></div>
+                <div class="field date-field"><label for="birth-date">YOUR BIRTHDAY</label><input id="birth-date" name="birthday" type="date" min="1900-01-01" required aria-describedby="date-hint" /></div>
               </div>
-              <span id="date-hint" class="sr-only">Choose your date of birth. A birth time is not needed for this preview.</span>
-              <button id="gather-button" class="primary-button" type="submit"><span>Gather my council</span><span class="button-arrow" aria-hidden="true">↗</span></button>
-              <div class="form-foot"><span>No account. Just a little curiosity.</span><button id="sample-button" type="button">Try a sample <span aria-hidden="true">↗</span></button></div>
-            </form>
-          </div>
-
-          <div class="celestial-stage" aria-label="Meet five fictional guides, inspired by five traditions">
-            <svg class="star-map" viewBox="0 0 620 620" fill="none" aria-hidden="true">
-              <circle cx="310" cy="310" r="254" stroke="currentColor" stroke-opacity=".16" />
-              <circle cx="310" cy="310" r="210" stroke="currentColor" stroke-opacity=".1" stroke-dasharray="1 9" />
-              <ellipse cx="310" cy="310" rx="292" ry="126" stroke="currentColor" stroke-opacity=".13" transform="rotate(-36 310 310)" />
-              <ellipse cx="310" cy="310" rx="248" ry="124" stroke="currentColor" stroke-opacity=".1" transform="rotate(57 310 310)" />
-              <path d="M310 16v18m-9-9h18M573 347v18m-9-9h18M54 399v18m-9-9h18M444 552v12m-6-6h12M151 111v12m-6-6h12" stroke="currentColor" stroke-opacity=".65" />
-              <g fill="currentColor" fill-opacity=".55"><circle cx="110" cy="271" r="2"/><circle cx="494" cy="126" r="2"/><circle cx="332" cy="567" r="2"/><circle cx="553" cy="247" r="2"/><circle cx="145" cy="495" r="2"/><circle cx="402" cy="69" r="1.5"/><circle cx="62" cy="161" r="1.5"/><circle cx="266" cy="91" r="1.5"/></g>
-            </svg>
-            <div class="world-orb" aria-hidden="true"><div class="orb-light"></div><div class="orb-meridian meridian-one"></div><div class="orb-meridian meridian-two"></div><div class="orb-equator"></div><div class="orb-equator equator-two"></div><span class="orb-star">✧</span><span class="orb-caption">a world<br /><em>within you.</em></span></div>
-            <button class="orbit-guide orbit-korea" data-guide="hana" type="button" aria-label="Meet Hana, the Saju guide from Korea"><span class="orbit-symbol">☷</span><span class="orbit-location">SEOUL, KOREA</span><span class="orbit-name">Hana <span>↗</span></span><span class="orbit-tradition">The Saju reader</span></button>
-            <button class="orbit-guide orbit-china" data-guide="li" type="button" aria-label="Meet Li, the BaZi guide from China"><span class="orbit-symbol symbol-yinyang">☯</span><span class="orbit-location">BEIJING, CHINA</span><span class="orbit-name">Li <span>↗</span></span><span class="orbit-tradition">The BaZi scholar</span></button>
-            <button class="orbit-guide orbit-india" data-guide="dev" type="button" aria-label="Meet Dev, the Vedic astrology guide from India"><span class="orbit-symbol symbol-sun">☉</span><span class="orbit-location">JAIPUR, INDIA</span><span class="orbit-name">Dev <span>↗</span></span><span class="orbit-tradition">The Vedic observer</span></button>
-            <button class="orbit-guide orbit-usa" data-guide="luna" type="button" aria-label="Meet Luna, the Western astrology guide from the USA"><span class="orbit-symbol symbol-stars">✧</span><span class="orbit-location">NEW YORK, USA</span><span class="orbit-name">Luna <span>↗</span></span><span class="orbit-tradition">The star reader</span></button>
-            <button class="orbit-guide orbit-uk" data-guide="rowan" type="button" aria-label="Meet Rowan, the tarot guide from the United Kingdom"><span class="orbit-symbol symbol-moon">☾</span><span class="orbit-location">LONDON, UK</span><span class="orbit-name">Rowan <span>↗</span></span><span class="orbit-tradition">The tarot storyteller</span></button>
-            <span class="stage-note"><span class="tiny-dot"></span> FIVE TRADITIONS. ONE CONVERSATION.</span>
-          </div>
+              <button id="gather-button" class="primary-button" type="submit"><span>See my fortunes</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            </div>
+            <span id="date-hint" class="sr-only">Choose your date of birth. A birth time is not needed for this preview.</span>
+            <div class="form-foot"><span>All five countries included. No account needed.</span><button id="sample-button" type="button">Try a sample <span aria-hidden="true">↗</span></button></div>
+          </form>
         </div>
         <div class="hero-bottom"><span>ANCIENT TRADITIONS, A FRESH POINT OF VIEW.</span><a href="#council">A world of wisdom, below <span aria-hidden="true">↓</span></a></div>
       </section>
@@ -77,7 +57,7 @@
       <div class="tradition-strip" aria-label="Five featured traditions"><span>Korean Saju</span><i aria-hidden="true">✧</i><span>Chinese BaZi</span><i aria-hidden="true">✧</i><span>Vedic astrology</span><i aria-hidden="true">✧</i><span>Western astrology</span><i aria-hidden="true">✧</i><span>British tarot</span></div>
 
       <section id="reading" class="reading-section section-shell" aria-labelledby="reading-title" hidden>
-        <div id="reading-loading" class="reading-loading" hidden aria-live="polite"><span class="loading-sun" aria-hidden="true">✳</span><p class="eyebrow">A MOMENT OF CURIOSITY</p><h2>Preparing your preview.</h2><p>Five different lenses. One familiar name.</p><div class="loading-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div id="reading-loading" class="reading-loading" hidden aria-live="polite"><span class="loading-sun" aria-hidden="true">✳</span><p class="eyebrow">A MOMENT OF CURIOSITY</p><h2>Preparing your preview.</h2><p>Five countries. Five fortune previews.</p><div class="loading-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
         <div id="reading-content" hidden>
           <div class="reading-header"><div><div class="eyebrow dark-eyebrow">YOUR COUNCIL · <span id="reading-date"></span></div><h2 id="reading-title"><span id="reading-name"></span>, let's look a little closer.</h2></div><button class="text-button" id="edit-reading" type="button">Change my details <span aria-hidden="true">↗</span></button></div>
           <div class="preview-notice"><span class="preview-badge">INTERACTIVE PREVIEW</span><p>Explore sample perspectives tailored to this demo. Live AI readings and agent-to-agent discussion are not connected yet.</p></div>
@@ -88,7 +68,7 @@
       </section>
 
       <section id="council" class="council-section section-shell" aria-labelledby="council-title">
-        <div class="section-heading"><div><div class="eyebrow dark-eyebrow"><span aria-hidden="true">✳</span> MEET YOUR COUNCIL</div><h2 id="council-title">The world has a lot<br />to say <em>about you.</em></h2></div><p>Different traditions ask different questions.<br />These five fictional guides bring their own lens.<br />You decide which one feels like you.</p></div>
+        <div class="section-heading"><div><div class="eyebrow dark-eyebrow"><span aria-hidden="true">✳</span> MEET YOUR COUNCIL</div><h2 id="council-title">Five countries.<br /><em>Five perspectives.</em></h2></div><p>Choose a country. Discover its fortune tradition.<br />Meet its fictional guide and explore a different perspective.</p></div>
         <div id="guide-grid" class="guide-grid"></div>
         <p class="council-caption"><span class="tiny-dot dark-dot"></span> Five cultural perspectives, not a ranking of countries or practitioners.</p>
       </section>
