@@ -35,4 +35,7 @@ country ranking. The public event page lists cities and evolving entries, which
 does not establish a comparable final participant-country ranking.
 
 The preview performs no model calls. Sample opinions and dialogue are explicitly
-identified in the UI. Name and birthday are used in browser memory only.
+identified in the UI. Name and birthday remain in browser memory unless the
+visitor explicitly saves the reading. Saving creates a Supabase guest session
+and stores an owner-protected row, with recent readings available on the same
+browser. The UI explains this storage before the save action.

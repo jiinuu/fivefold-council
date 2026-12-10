@@ -1,3 +1,5 @@
+import { listSavedReadings, saveCloudReading, deleteCloudReading } from './supabase-client.js';
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
@@ -64,6 +66,95 @@ let pickedGuide = null;
 let returnFocus = null;
 let readingTimer;
 let toastTimer;
+let savedReadings = [];
+let readingRevision = 0;
+let savedRevision = -1;
+let saveInFlight = false;
+
+function readingPerspective(guideId) {
+  const fallback = perspectives[currentTopic][guideId];
+  const stored = currentReading?.snapshot?.topic === currentTopic ? currentReading.snapshot.perspectives?.[guideId] : null;
+  const source = stored || fallback;
+  const safe = {};
+  for (const key of ['quote', 'short', 'detail', 'question']) safe[key] = escapeHtml(typeof source[key] === 'string' ? source[key] : fallback[key]);
+  safe.steps = (Array.isArray(source.steps) ? source.steps.filter(step => typeof step === 'string') : fallback.steps).map(escapeHtml);
+  return safe;
+}
+function updateSaveButton() {
+  const saved = savedRevision === readingRevision;
+  $('#save-reading').disabled = saveInFlight || saved;
+  $('#save-reading').textContent = saveInFlight ? 'Saving…' : saved ? 'Saved ✓' : currentReading?.cloudSaved ? 'Save changes ↗' : 'Save my reading ↗';
+}
+function markReadingChanged() {
+  readingRevision++;
+  updateSaveButton();
+  $('#save-status').textContent = currentReading?.cloudSaved ? 'You have unsaved changes.' : 'Save your name, birthday and this preview privately. No sign-up needed.';
+}
+function renderSavedReadings() {
+  $('#saved-section').hidden = savedReadings.length === 0;
+  const topicNames = {growth:'Personal growth',work:'Work & purpose',love:'Love & connection'};
+  $('#saved-list').innerHTML = savedReadings.map(row => '<article class="saved-item"><button type="button" data-open-saved="' + escapeHtml(row.id) + '"><strong>' + escapeHtml(row.name) + '</strong><span>' + topicNames[row.topic] + ' · ' + new Intl.DateTimeFormat('en',{month:'short',day:'numeric'}).format(new Date(row.updated_at)) + '</span><span class="saved-open" aria-hidden="true">↗</span></button><button type="button" class="delete-saved" data-delete-saved="' + escapeHtml(row.id) + '" aria-label="Delete saved reading for ' + escapeHtml(row.name) + '">×</button></article>').join('');
+}
+async function refreshSavedReadings() {
+  savedReadings = await listSavedReadings();
+  renderSavedReadings();
+}
+function showSavedReadingsError() {
+  $('#saved-section').hidden = false;
+  $('#saved-list').innerHTML = '<p class="saved-error">Your saved readings could not load. <button type="button" data-retry-saved>Try again</button></p>';
+}
+function showCurrentReading() {
+  $('#reading-name').textContent = currentReading.name;
+  $('#reading-date').textContent = new Intl.DateTimeFormat('en',{day:'numeric',month:'long',year:'numeric'}).format(new Date(currentReading.birthday + 'T12:00:00'));
+  renderReadingCards();
+  $('#reading').hidden = false;
+  $('#reading-loading').hidden = true;
+  $('#reading-content').hidden = false;
+  $('#gather-button').disabled = false;
+  $('#gather-button').firstElementChild.textContent = 'See my fortunes';
+  updateSaveButton();
+  $('#reading-title').setAttribute('tabindex','-1');
+  $('#reading-title').focus({preventScroll:true});
+}
+async function saveCurrentReading() {
+  if (!currentReading || saveInFlight || savedRevision === readingRevision) return;
+  const reading = currentReading;
+  const revision = readingRevision;
+  const snapshot = reading.snapshot?.topic === currentTopic ? reading.snapshot : {version:1,mode:'preview',topic:currentTopic,perspectives:perspectives[currentTopic]};
+  const payload = {id:reading.id,name:reading.name,birthday:reading.birthday,topic:currentTopic,picked_guide:pickedGuide,snapshot};
+  saveInFlight = true;
+  updateSaveButton();
+  try {
+    await saveCloudReading(payload, Boolean(reading.cloudSaved));
+    reading.cloudSaved = true;
+    if (currentReading === reading) {
+      savedRevision = revision;
+      $('#save-status').textContent = readingRevision === revision ? 'Saved privately. Open it again from Your saved readings on this browser.' : 'Saved. Your latest changes still need saving.';
+    }
+    showToast('Your reading is saved.');
+    await refreshSavedReadings().catch(showSavedReadingsError);
+  } catch {
+    if (currentReading === reading) $('#save-status').textContent = 'Couldn’t save your reading. Please try again.';
+    showToast('Couldn’t save. Please try again.');
+  } finally {
+    saveInFlight = false;
+    updateSaveButton();
+  }
+}
+function restoreSavedReading(row) {
+  clearTimeout(readingTimer);
+  currentReading = {id:row.id,name:row.name,birthday:row.birthday,snapshot:row.snapshot,cloudSaved:true};
+  currentTopic = row.topic;
+  pickedGuide = row.picked_guide;
+  readingRevision++;
+  savedRevision = readingRevision;
+  $('#person-name').value = row.name;
+  $('#birth-date').value = row.birthday;
+  $$('[data-topic]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.topic === currentTopic)));
+  $('#save-status').textContent = 'Saved privately. Only this browser can open this reading.';
+  showCurrentReading();
+  scrollToElement($('#reading'));
+}
 
 function art(guide, extraClass = '') {
   return '<svg class="' + extraClass + '" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">' + artPaths[guide.id] + '</svg>';
@@ -106,7 +197,7 @@ function renderGuides() {
 }
 function renderReadingCards() {
   $('#reading-cards').innerHTML = guides.map((guide) => {
-    const view = perspectives[currentTopic][guide.id];
+    const view = readingPerspective(guide.id);
     const picked = pickedGuide === guide.id;
     return '<article class="reading-card' + (picked ? ' is-picked' : '') + '" style="' + guideStyle(guide) + '">' +
       '<div class="reading-card-top">' + countryFlag(guide,'reading-country-flag') + '<button class="pick-button" type="button" data-pick="' + guide.id + '" aria-label="' + (picked ? 'Unpick ' : 'Pick ') + guide.country + '’s perspective" aria-pressed="' + picked + '">' + (picked ? '★' : '☆') + '</button></div>' +
@@ -129,7 +220,7 @@ function openDialog(guideId, reading = false) {
   const guide = guides.find((item) => item.id === guideId);
   if (!guide) return;
   returnFocus = document.activeElement;
-  const view = perspectives[currentTopic][guideId];
+  const view = readingPerspective(guideId);
   const name = currentReading ? escapeHtml(currentReading.name) : '';
   const intro = reading
     ? '<div class="eyebrow dark-eyebrow">PREVIEW PERSPECTIVE · ' + currentTopic.toUpperCase() + '</div><h2 id="dialog-title">' + guide.shortCountry + '’s fortune.</h2><p class="dialog-subtitle">' + guide.method + ' · ' + guide.country + ' · For ' + name + '</p><blockquote class="dialog-quote">“' + view.quote + '”</blockquote><p>' + view.detail + '</p>' + (guide.id === 'luna' ? '<p class="dialog-method-note">A conventional date-only label for this birthday is <strong>' + conventionalSunSign(currentReading.birthday) + '</strong>. This is a simple calendar label, not a verified natal chart or a source of the sample text.</p>' : '') + '<h3>A small way to begin</h3><ul>' + view.steps.map((step) => '<li>' + step + '</li>').join('') + '</ul><h3>A question to keep</h3><p>' + view.question + '</p><p class="dialog-method-note">' + guide.methodNote + '</p><button class="dialog-action" type="button" data-save="' + guide.id + '">This perspective resonates <span aria-hidden="true">☆</span></button>'
@@ -150,8 +241,9 @@ function gatherReading(event) {
   const birth = new Date(birthday + 'T12:00:00');
   if (Number.isNaN(birth.valueOf()) || birth > new Date()) { $('#birth-date').setCustomValidity('Please choose a birthday that is not in the future.'); $('#birth-date').reportValidity(); return; }
   clearTimeout(readingTimer);
-  currentReading = {name,birthday};
+  currentReading = {id:crypto.randomUUID(),name,birthday};
   pickedGuide = null;
+  markReadingChanged();
   $('#reading').hidden = false;
   $('#reading-content').hidden = true;
   $('#reading-loading').hidden = false;
@@ -159,15 +251,7 @@ function gatherReading(event) {
   $('#gather-button').firstElementChild.textContent = 'Preparing your preview…';
   scrollToElement($('#reading'));
   readingTimer = setTimeout(() => {
-    $('#reading-name').textContent = name;
-    $('#reading-date').textContent = new Intl.DateTimeFormat('en',{day:'numeric',month:'long',year:'numeric'}).format(birth);
-    renderReadingCards();
-    $('#reading-loading').hidden = true;
-    $('#reading-content').hidden = false;
-    $('#gather-button').disabled = false;
-    $('#gather-button').firstElementChild.textContent = 'See my fortunes';
-    $('#reading-title').setAttribute('tabindex','-1');
-    $('#reading-title').focus({preventScroll:true});
+    showCurrentReading();
   }, reducedMotion.matches ? 80 : 1000);
 }
 
@@ -176,6 +260,8 @@ renderGuides();
 const today = new Date();
 $('#birth-date').max = [today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
 $('#birth-form').addEventListener('submit',gatherReading);
+$('#save-reading').addEventListener('click',saveCurrentReading);
+refreshSavedReadings().catch(showSavedReadingsError);
 $('#person-name').addEventListener('input',() => $('#person-name').setCustomValidity(''));
 $('#birth-date').addEventListener('input',() => $('#birth-date').setCustomValidity(''));
 $('#sample-button').addEventListener('click',() => { $('#person-name').value = 'Alex'; $('#birth-date').value = '1996-10-12'; $('#person-name').setCustomValidity(''); $('#birth-date').setCustomValidity(''); gatherReading(); });
@@ -188,6 +274,25 @@ $('#perspective-dialog').addEventListener('click',(event) => {
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeDialog();
 });
 document.addEventListener('click',(event) => {
+  const savedButton = event.target.closest('[data-open-saved]');
+  if (savedButton) {
+    const row = savedReadings.find(item => item.id === savedButton.dataset.openSaved);
+    if (row) restoreSavedReading(row);
+    return;
+  }
+  const deleteButton = event.target.closest('[data-delete-saved]');
+  if (deleteButton) {
+    const id = deleteButton.dataset.deleteSaved;
+    deleteButton.disabled = true;
+    deleteCloudReading(id).then(() => {
+      savedReadings = savedReadings.filter(row => row.id !== id);
+      renderSavedReadings();
+      if (currentReading?.id === id) { currentReading.cloudSaved = false; markReadingChanged(); }
+      showToast('Saved reading deleted.');
+    }).catch(() => { deleteButton.disabled = false; showToast('Couldn’t delete. Please try again.'); });
+    return;
+  }
+  if (event.target.closest('[data-retry-saved]')) { refreshSavedReadings().catch(showSavedReadingsError); return; }
   const guideButton = event.target.closest('[data-guide]');
   if (guideButton) { openDialog(guideButton.dataset.guide); return; }
   const perspectiveButton = event.target.closest('[data-perspective]');
@@ -196,15 +301,18 @@ document.addEventListener('click',(event) => {
   if (pickButton) {
     const guideId = pickButton.dataset.pick;
     pickedGuide = pickedGuide === guideId ? null : guideId;
+    markReadingChanged();
     renderReadingCards();
     const nextButton = $('[data-pick="' + guideId + '"]');
     nextButton?.focus({preventScroll:true});
-    showToast(pickedGuide ? 'A little perspective to keep. Picked for this visit.' : 'You can follow a different perspective.');
+    showToast(pickedGuide ? 'Perspective picked. Save your reading to keep it.' : 'You can follow a different perspective.');
     return;
   }
   const topicButton = event.target.closest('[data-topic]');
   if (topicButton) {
+    if (currentTopic === topicButton.dataset.topic) return;
     currentTopic = topicButton.dataset.topic;
+    markReadingChanged();
     $$('[data-topic]').forEach((button) => button.setAttribute('aria-pressed',String(button === topicButton)));
     if (currentReading) renderReadingCards();
     return;
@@ -214,6 +322,7 @@ document.addEventListener('click',(event) => {
   const saveButton = event.target.closest('[data-save]');
   if (saveButton) {
     pickedGuide = saveButton.dataset.save;
+    markReadingChanged();
     renderReadingCards();
     closeDialog();
     showToast('Perspective picked. Keep what speaks to you.');

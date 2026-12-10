@@ -56,11 +56,17 @@
 
       <div class="tradition-strip" aria-label="Five featured traditions"><span>Korean Saju</span><i aria-hidden="true">✧</i><span>Chinese BaZi</span><i aria-hidden="true">✧</i><span>Vedic astrology</span><i aria-hidden="true">✧</i><span>Western astrology</span><i aria-hidden="true">✧</i><span>British tarot</span></div>
 
+      <section id="saved-section" class="saved-section section-shell" aria-labelledby="saved-title" hidden>
+        <div class="saved-heading"><div><div class="eyebrow dark-eyebrow">A LITTLE PERSPECTIVE TO KEEP</div><h2 id="saved-title">Your saved readings.</h2></div><p>Private to this browser. Clearing browser data removes access.</p></div>
+        <div id="saved-list" class="saved-list"></div>
+      </section>
+
       <section id="reading" class="reading-section section-shell" aria-labelledby="reading-title" hidden>
         <div id="reading-loading" class="reading-loading" hidden aria-live="polite"><span class="loading-sun" aria-hidden="true">✳</span><p class="eyebrow">A MOMENT OF CURIOSITY</p><h2>Preparing your preview.</h2><p>Five countries. Five fortune previews.</p><div class="loading-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
         <div id="reading-content" hidden>
           <div class="reading-header"><div><div class="eyebrow dark-eyebrow">YOUR COUNCIL · <span id="reading-date"></span></div><h2 id="reading-title"><span id="reading-name"></span>, let's look a little closer.</h2></div><button class="text-button" id="edit-reading" type="button">Change my details <span aria-hidden="true">↗</span></button></div>
           <div class="preview-notice"><span class="preview-badge">INTERACTIVE PREVIEW</span><p>Explore sample perspectives tailored to this demo. Live AI readings and agent-to-agent discussion are not connected yet.</p></div>
+          <div class="reading-save-bar"><button id="save-reading" class="cloud-save-button" type="button">Save my reading <span aria-hidden="true">↗</span></button><p id="save-status" role="status">Save your name, birthday and this preview privately. No sign-up needed.</p></div>
           <div class="reading-toolbar"><p>What’s on your mind?</p><div class="topic-switch" role="group" aria-label="Reading focus"><button type="button" data-topic="growth" aria-pressed="true">Personal growth</button><button type="button" data-topic="work" aria-pressed="false">Work & purpose</button><button type="button" data-topic="love" aria-pressed="false">Love & connection</button></div></div>
           <div id="reading-cards" class="reading-cards"></div>
           <div class="council-notes"><div class="consensus-block"><div class="eyebrow dark-eyebrow">THE THREAD THAT CONNECTS THEM</div><h3 id="consensus-title"></h3><p id="consensus-copy"></p><span class="consensus-foot"><span aria-hidden="true">✳</span> Keep what speaks to you. Leave what doesn't.</span></div><div class="conversation-block"><div class="conversation-heading"><h3>A little friendly disagreement.</h3><span class="small-label">SCRIPTED PREVIEW</span></div><div id="conversation"></div></div></div>
@@ -80,7 +86,7 @@
 
       <section class="closing-section"><span class="closing-star" aria-hidden="true">✳</span><p>Same stars. Different stories.</p><h2>Let’s hear <em>yours.</em></h2><a href="#birth-form" class="closing-cta">Meet my council <span aria-hidden="true">↗</span></a></section>
     </main>
-    <footer class="site-footer"><a class="wordmark" href="/" aria-label="Fivefold home"><span class="brand-mark" aria-hidden="true">✳</span> fivefold.</a><p>For curiosity, reflection, and a little wonder.<br />Your details stay in this browser during this preview.</p><span class="footer-preview">INDEPENDENT DESIGN PREVIEW<br />Fictional guides · Cultural inspiration</span></footer>
+    <footer class="site-footer"><a class="wordmark" href="/" aria-label="Fivefold home"><span class="brand-mark" aria-hidden="true">✳</span> fivefold.</a><p>For curiosity, reflection, and a little wonder.<br />Your details are stored privately only when you choose to save.</p><span class="footer-preview">INDEPENDENT DESIGN PREVIEW<br />Fictional guides · Cultural inspiration</span></footer>
 
     <dialog id="perspective-dialog" class="perspective-dialog" aria-labelledby="dialog-title"><button class="dialog-close" id="dialog-close" type="button" aria-label="Close perspective">×</button><div id="dialog-content"></div></dialog>
     <div id="toast" class="toast" role="status" hidden></div>

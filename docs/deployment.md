@@ -33,7 +33,12 @@
 
 The user chose frontend screen creation and deployment first.
 No OpenAI API key was created or saved. No live AI reading or live agent debate
-runs, and the preview makes no API calls or stores visitor identity.
+runs. The Supabase integration now saves name, birthday, selected topic, favorite
+guide and the authored preview snapshot only after Save my reading is clicked.
+Guest sessions and owner-only RLS protect saved records. Browser verification
+covered saving, refreshing, reopening, updating and deleting a sample reading;
+live API checks confirmed isolation between two different visitors. See
+supabase.md for configuration and access-control details.
 The request for a US$5 hard limit and same-day key expiry remains for the
 separately approved API setup step; neither is claimed as already configured.
 
