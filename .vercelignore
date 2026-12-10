@@ -1,0 +1,6 @@
+.git
+.env*
+.reference
+node_modules
+docs
+README.md
